@@ -1,0 +1,1156 @@
+/* ============================================================
+   TOHFA.com - Main Stylesheet
+   Clean lavender, white, purple, and dark navy aesthetic
+   ============================================================ */
+
+:root {
+  --bg-page: #f4f1fc;
+  --bg-card: #ffffff;
+  --bg-soft: #f8f6fe;
+  --bg-pill: #eae3ff;
+  --navy: #1e184b;
+  --text-muted: #5d587a;
+  --purple: #7c3aed;
+  --purple-light: #8b5cf6;
+  --purple-dark: #6d28d9;
+  --border-soft: #e9e3f8;
+  --green-bg: #eafbf0;
+  --green-border: #bbf7d0;
+  --green-text: #15803d;
+  --amber-bg: #fff8e6;
+  --amber-border: #fcd34d;
+  --amber-text: #b45309;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --shadow-sm: 0 4px 14px rgba(88, 60, 175, 0.06);
+  --shadow-md: 0 10px 28px rgba(88, 60, 175, 0.09);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(160deg, #f3effd 0%, #faf8ff 55%, #f1ecfc 100%);
+  color: var(--navy);
+  min-height: 100vh;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---------- Layout Container ---------- */
+.container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.page-main {
+  flex: 1;
+  padding: 28px 0 48px;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--border-soft);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  gap: 16px;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+}
+
+.brand-icon {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--purple);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+
+.nav-links a {
+  display: inline-block;
+  padding: 8px 15px;
+  border-radius: var(--radius-sm);
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-links a:hover {
+  background: #f4f0ff;
+  color: var(--navy);
+}
+
+.nav-links a.active {
+  background: var(--bg-pill);
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+
+.profile-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, var(--purple-light), var(--purple-dark));
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(124, 58, 237, 0.25);
+  transition: transform 0.15s ease;
+}
+
+.profile-btn:hover {
+  transform: translateY(-1px);
+}
+
+.profile-popover {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  width: 245px;
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: 14px 16px;
+  display: none;
+  z-index: 120;
+}
+
+.profile-popover.open {
+  display: block;
+}
+
+.profile-popover h4 {
+  font-size: 0.95rem;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.profile-popover p {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.hamburger-btn {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+  background: var(--bg-soft);
+  color: var(--navy);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* ---------- Reusable Cards & Buttons ---------- */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 28px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 12px;
+  padding: 11px 22px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  font-family: inherit;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--purple-light), var(--purple-dark));
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.28);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.36);
+  transform: translateY(-1px);
+}
+
+.btn-soft {
+  background: #f3efff;
+  color: var(--navy);
+  border: 1px solid #ded5fc;
+}
+
+.btn-soft:hover {
+  background: var(--bg-pill);
+}
+
+.btn-danger-soft {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid #fecaca;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  border-radius: 8px;
+}
+
+.btn-danger-soft:hover {
+  background: #fee2e2;
+}
+
+/* ---------- Home Page ---------- */
+.hero-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f5ff 65%, #f2ecff 100%);
+  border: 1px solid var(--border-soft);
+  border-radius: 24px;
+  box-shadow: var(--shadow-md);
+  padding: 40px 44px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 24px;
+}
+
+.hero-title {
+  font-size: 2.55rem;
+  font-weight: 800;
+  line-height: 1.18;
+  color: var(--navy);
+  margin-bottom: 14px;
+  letter-spacing: -0.02em;
+}
+
+.hero-title .accent {
+  color: var(--purple);
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin-bottom: 26px;
+  max-width: 460px;
+}
+
+.hero-illustration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-illustration img {
+  width: 290px;
+  max-width: 100%;
+  border-radius: 50%;
+  mix-blend-mode: multiply;
+}
+
+/* Festival Reminder Bar (Home) */
+.festival-bar {
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.festival-bar-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.icon-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--bg-pill);
+  color: var(--purple);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.festival-bar-head h2 {
+  font-size: 1.05rem;
+  color: var(--navy);
+  margin-bottom: 2px;
+}
+
+.festival-bar-head p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.festival-pills {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.festival-mini-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 10px 16px;
+  transition: transform 0.15s ease, border-color 0.2s ease;
+}
+
+.festival-mini-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--purple-light);
+}
+
+.festival-mini-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.festival-mini-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.festival-mini-days {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Section Headings ---------- */
+.section-header-center {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.section-title-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.sparkle-rays {
+  color: #f59e0b;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.section-header-center h1,
+.section-header-center h2 {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.section-header-center p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Gift Ideas Form ---------- */
+.filter-card {
+  margin-bottom: 30px;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.field-label svg {
+  color: var(--purple);
+}
+
+.select-input,
+.text-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #dcd4f5;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--navy);
+  font-size: 0.93rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.select-input:focus,
+.text-input:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+}
+
+.filter-submit-wrap {
+  text-align: center;
+}
+
+/* ---------- Gift Cards Grid ---------- */
+.results-section {
+  margin-bottom: 34px;
+}
+
+.gifts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.smart-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.smart-grid.with-good-news {
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+
+.gift-card {
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.gift-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.gift-img-wrap {
+  position: relative;
+  background: var(--bg-soft);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  width: 100%;
+  height: 170px;
+}
+
+.gift-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.gift-img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #f3efff 0%, #eae3ff 100%);
+  color: var(--purple-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 12px;
+}
+
+.gift-img-placeholder span {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.price-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  background: linear-gradient(135deg, var(--purple-light), var(--purple-dark));
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+  box-shadow: 0 3px 8px rgba(109, 40, 217, 0.28);
+}
+
+.gift-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 5px;
+  text-align: center;
+}
+
+.gift-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 14px;
+  flex: 1;
+}
+
+.gift-why-box {
+  background: #f5f1ff;
+  border: 1px solid #dfd6fe;
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 0.81rem;
+  color: var(--navy);
+  margin-bottom: 12px;
+  display: none;
+}
+
+.gift-why-box.open {
+  display: block;
+}
+
+.gift-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.gift-actions .btn {
+  flex: 1;
+  padding: 8px 10px;
+  font-size: 0.83rem;
+  border-radius: 10px;
+}
+
+/* Good News Card */
+.good-news-card {
+  background: linear-gradient(160deg, #f0fdf4 0%, #dcfce7 100%);
+  border: 1px solid var(--green-border);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.good-news-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--green-text);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.good-news-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #16a34a;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.good-news-card p {
+  font-size: 0.88rem;
+  color: #166534;
+  line-height: 1.5;
+}
+
+/* ---------- Gift Diary Page ---------- */
+.page-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.page-header-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.page-header-title h1 {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.page-header-sub {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.diary-form-card {
+  background: var(--bg-soft);
+  border: 1px solid #dfd7fb;
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-bottom: 22px;
+  display: none;
+}
+
+.diary-form-card.open {
+  display: block;
+}
+
+.diary-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.diary-form-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* Table (Desktop) */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.diary-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.diary-table th {
+  text-align: left;
+  padding: 12px 14px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  border-bottom: 2px solid var(--border-soft);
+  background: #faf9fe;
+}
+
+.diary-table td {
+  padding: 14px;
+  font-size: 0.92rem;
+  color: var(--navy);
+  border-bottom: 1px solid #f0ecfa;
+  vertical-align: middle;
+}
+
+.diary-table tr:last-child td {
+  border-bottom: none;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.status-given {
+  background: var(--green-bg);
+  color: var(--green-text);
+}
+
+.status-planned {
+  background: #ede9fe;
+  color: var(--purple-dark);
+}
+
+/* Mobile Diary Cards (hidden on desktop) */
+.diary-mobile-list {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.diary-mobile-card {
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.diary-mobile-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.diary-mobile-meta {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.diary-mobile-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--text-muted);
+}
+
+/* ---------- Reminders Page ---------- */
+.reminders-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #f3eeff 0%, #fffbeb 100%);
+  border: 1px solid #e2d9fb;
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+}
+
+.reminders-filter-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.reminders-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.reminder-card {
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.16s ease;
+}
+
+.reminder-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Highlighted 7 to 15 days away */
+.reminder-card.urgent {
+  background: linear-gradient(160deg, #fffdf5 0%, #f7f3ff 100%);
+  border: 2px solid var(--purple);
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.15);
+}
+
+.reminder-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.reminder-icon-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--bg-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.55rem;
+}
+
+.days-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--purple-dark);
+}
+
+.reminder-card.urgent .days-badge {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #ffffff;
+}
+
+.urgent-tag {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--amber-text);
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  border-radius: 8px;
+  padding: 3px 9px;
+  align-self: flex-start;
+}
+
+.reminder-card h3 {
+  font-size: 1.12rem;
+  color: var(--navy);
+}
+
+.reminder-date {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--purple);
+}
+
+.reminder-tip {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+/* ---------- About Page ---------- */
+.about-hero {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+
+.about-hero h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.about-hero p {
+  color: var(--text-muted);
+  font-size: 1rem;
+  max-width: 500px;
+}
+
+.about-hero-img {
+  display: flex;
+  justify-content: center;
+}
+
+.about-hero-img img {
+  width: 210px;
+  border-radius: 50%;
+  mix-blend-mode: multiply;
+}
+
+.how-card {
+  margin-bottom: 24px;
+}
+
+.how-card h2 {
+  text-align: center;
+  font-size: 1.25rem;
+  margin-bottom: 20px;
+}
+
+.steps-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.step-box {
+  flex: 1;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 16px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.step-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--purple);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.step-box span {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.step-arrow {
+  color: var(--purple);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.about-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.about-info-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.15rem;
+  margin-bottom: 16px;
+}
+
+.about-info-card h2 svg {
+  color: var(--purple);
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.info-item:last-child {
+  margin-bottom: 0;
+}
+
+.info-item h3 {
+  font-size: 0.98rem;
+  margin-bottom: 3px;
+}
+
+.info-item p {
+  font-size: 0.87rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  text-align: center;
+  padding: 18px 20px 26px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Responsive (Tablet & Mobile matching PDF) ---------- */
+@media (max-width: 960px) {
+  .filter-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gifts-grid,
+  .reminders-grid,
+  .smart-grid,
+  .smart-grid.with-good-news {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hero-card,
+  .about-hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 30px 24px;
+  }
+  .hero-subtitle,
+  .about-hero p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .about-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .hamburger-btn {
+    display: inline-flex;
+  }
+
+  .nav-inner {
+    flex-wrap: wrap;
+    padding: 10px 0;
+  }
+
+  .brand-logo {
+    order: 1;
+  }
+
+  .nav-actions {
+    order: 2;
+  }
+
+  .nav-links {
+    order: 3;
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-soft);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    text-align: left;
+    padding: 10px 14px;
+  }
+
+  .hero-title {
+    font-size: 1.9rem;
+  }
+
+  .festival-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .festival-pills {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .filter-grid,
+  .diary-form-grid,
+  .gifts-grid,
+  .reminders-grid,
+  .smart-grid,
+  .smart-grid.with-good-news {
+    grid-template-columns: 1fr;
+  }
+
+  .steps-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .step-arrow {
+    transform: rotate(90deg);
+    text-align: center;
+  }
+
+  /* Switch Gift Diary table to clean mobile cards */
+  .table-wrap {
+    display: none;
+  }
+
+  .diary-mobile-list {
+    display: flex;
+  }
+}

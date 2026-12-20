@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOHFA.com — Find the Perfect Gift for Your Loved Ones</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Shared Navbar injected by common.js -->
+  <header id="navbarContainer"></header>
+
+  <main class="page-main">
+    <div class="container">
+      <!-- Hero Section -->
+      <section class="hero-card">
+        <div>
+          <h1 class="hero-title">
+            Find the Perfect Gift<br />
+            for <span class="accent">Your Loved Ones</span> 🎁
+          </h1>
+          <p class="hero-subtitle">
+            Simple, smart and quick gift suggestions for every occasion and budget.
+          </p>
+          <a href="gift-ideas.html" class="btn btn-primary">
+            Get Gift Ideas →
+          </a>
+        </div>
+
+        <div class="hero-illustration">
+          <img src="assets/images/hero-gifts.jpg" alt="Colorful wrapped gift boxes illustration" />
+        </div>
+      </section>
+
+      <!-- Festival Reminder Bar -->
+      <section class="festival-bar" aria-label="Festival Reminder">
+        <div class="festival-bar-head">
+          <div class="icon-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+          </div>
+          <div>
+            <h2>Festival Reminder</h2>
+            <p>Upcoming festivals and gift reminders</p>
+          </div>
+        </div>
+
+        <!-- Diwali, Holi, Eid items rendered dynamically by js/common.js -->
+        <div class="festival-pills" id="homeFestivalList"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    TOHFA.com &bull; Smart Gift Idea Suggestion Web App
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      renderNavbar("home");
+      renderHomeFestivals();
+    });
+  </script>
+</body>
+</html>
