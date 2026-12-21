@@ -1,0 +1,211 @@
+﻿/* ---------- Gift Ideas Form ---------- */
+.filter-card {
+  margin-bottom: 30px;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.filter-submit-wrap {
+  text-align: center;
+}
+
+/* ---------- Gift Cards Grid ---------- */
+.results-section {
+  margin-bottom: 34px;
+}
+
+.gifts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.smart-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.smart-grid.with-good-news {
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+
+.gift-card {
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.gift-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.gift-img-wrap {
+  position: relative;
+  background: var(--bg-soft);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  width: 100%;
+  height: 170px;
+}
+
+.gift-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.gift-img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #f3efff 0%, #eae3ff 100%);
+  color: var(--purple-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 12px;
+}
+
+.gift-img-placeholder span {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.price-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  background: linear-gradient(135deg, var(--purple-light), var(--purple-dark));
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+  box-shadow: 0 3px 8px rgba(109, 40, 217, 0.28);
+}
+
+.gift-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 5px;
+  text-align: center;
+}
+
+.gift-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 14px;
+  flex: 1;
+}
+
+.gift-why-box {
+  background: #f5f1ff;
+  border: 1px solid #dfd6fe;
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 0.81rem;
+  color: var(--navy);
+  margin-bottom: 12px;
+  display: none;
+}
+
+.gift-why-box.open {
+  display: block;
+}
+
+.gift-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.gift-actions .btn {
+  flex: 1;
+  padding: 8px 10px;
+  font-size: 0.83rem;
+  border-radius: 10px;
+}
+
+/* Good News Card */
+.good-news-card {
+  background: linear-gradient(160deg, #f0fdf4 0%, #dcfce7 100%);
+  border: 1px solid var(--green-border);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.good-news-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--green-text);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.good-news-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #16a34a;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.good-news-card p {
+  font-size: 0.88rem;
+  color: #166534;
+  line-height: 1.5;
+}
+
+
+@media (max-width: 960px) {
+  .filter-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gifts-grid,
+  .smart-grid,
+  .smart-grid.with-good-news {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .filter-grid,
+  .gifts-grid,
+  .smart-grid,
+  .smart-grid.with-good-news {
+    grid-template-columns: 1fr;
+  }
+}

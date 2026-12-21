@@ -1,0 +1,136 @@
+﻿.diary-form-card {
+  background: var(--bg-soft);
+  border: 1px solid #dfd7fb;
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-bottom: 22px;
+  display: none;
+}
+
+.diary-form-card.open {
+  display: block;
+}
+
+.diary-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.diary-form-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* Table (Desktop) */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.diary-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.diary-table th {
+  text-align: left;
+  padding: 12px 14px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  border-bottom: 2px solid var(--border-soft);
+  background: #faf9fe;
+}
+
+.diary-table td {
+  padding: 14px;
+  font-size: 0.92rem;
+  color: var(--navy);
+  border-bottom: 1px solid #f0ecfa;
+  vertical-align: middle;
+}
+
+.diary-table tr:last-child td {
+  border-bottom: none;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.status-given {
+  background: var(--green-bg);
+  color: var(--green-text);
+}
+
+.status-planned {
+  background: #ede9fe;
+  color: var(--purple-dark);
+}
+
+
+.diary-mobile-list {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.diary-mobile-card {
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.diary-mobile-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.diary-mobile-meta {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.diary-mobile-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--text-muted);
+}
+
+
+@media (max-width: 768px) {
+  .diary-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Switch Gift Diary table to clean mobile cards */
+  .table-wrap {
+    display: none;
+  }
+
+  .diary-mobile-list {
+    display: flex;
+  }
+}
